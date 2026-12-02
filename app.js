@@ -32,7 +32,7 @@ const done=c=>progress[c.id]?.length||0;
 const complete=c=>done(c)===c.lessons.length;
 const next=c=>Math.max(0,c.lessons.findIndex((_,i)=>!progress[c.id]?.includes(i)));
 const url=(c,i=next(c))=>"#course/"+c.id+"/"+i;
-const fragment=(name)=>["home","catalog","learning","achievements","studio"].includes(name)?name:"home";
+const fragment=(name)=>["home","catalog","learning","achievements","studio","lesson-search"].includes(name)?name:"home";
 const bar=c=>'<div class="progress" role="progressbar" aria-label="'+c.name+' progress" aria-valuemin="0" aria-valuemax="'+c.lessons.length+'" aria-valuenow="'+done(c)+'"><span style="width:'+Math.round(done(c)/c.lessons.length*100)+'%"></span></div>';
 const artwork={
 peach:['#f5c4a6','#933c54','<circle cx="220" cy="65" r="45" fill="#ed785f"/><rect x="78" y="38" width="91" height="79" rx="9" transform="rotate(-16 78 38)" fill="#fff3d9"/><path d="M92 64l45 23m-38-5 35 17" stroke="#75384a" stroke-width="4"/><path d="M212 29l10 16 17 7-17 8-10 17-8-17-18-8 18-7z" fill="#fff0d9"/><circle cx="169" cy="81" r="6" fill="#933c54"/>'],
@@ -58,16 +58,16 @@ return body+'</div></section><aside class="chapter" aria-label="Course outline">
 function render(focus=false){
 const [page,id,n]=location.hash.slice(1).split("/");const c=page==="course"?courses.find(a=>a.id===id):null, i=c&&/^\d+$/.test(n||"")?Math.min(Number(n),c.lessons.length-1):0;
 routeKind=c?"course":fragment(page); if(c)globalThis.fieldnote?.visit(c,i);
-const names={home:"Your workspace",catalog:"Course catalog",learning:"My learning",achievements:"Achievements",course:"Lesson player",studio:"Study studio"};
+const names={home:"Your workspace",catalog:"Course catalog",learning:"My learning",achievements:"Achievements",course:"Lesson player",studio:"Study studio","lesson-search":"Lesson library"};
 $("#page-name").textContent=names[routeKind];
 document.title=(c?c.name:names[routeKind])+" | Fieldnote Academy";
-document.querySelectorAll("[data-nav]").forEach(a=>a.dataset.nav===routeKind?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-$("#main").innerHTML=c?course(c,i):({home,catalog,learning,achievements,studio:()=>globalThis.fieldnote?.studio()||""}[routeKind])();
+document.querySelectorAll("[data-nav]").forEach(a=>(a.dataset.nav===routeKind||routeKind==="lesson-search"&&a.dataset.nav==="catalog")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+$("#main").innerHTML=c?course(c,i):({home,catalog,learning,achievements,studio:()=>globalThis.fieldnote?.studio()||"","lesson-search":()=>globalThis.fieldnote?.lessonSearch()||""}[routeKind])();
 if(routeKind==="catalog"){const form=$("#filters");form.addEventListener("input",runFilters);form.addEventListener("submit",e=>{e.preventDefault();runFilters()});form.addEventListener("reset",()=>setTimeout(runFilters));runFilters();}
 if(c){const quiz=$("#lesson-quiz");const out=quiz.querySelector(".quiz-output");quiz.addEventListener("submit",e=>{e.preventDefault();const correct=Number(new FormData(quiz).get("answer"))===c.lessons[i][6];out.textContent=correct?"Correct. You can now mark this lesson complete if enrolled.":"Not quite. Revisit the explanation and try again.";if($("#finish"))$("#finish").disabled=!correct;});quiz.addEventListener("change",()=>{out.textContent="";if($("#finish"))$("#finish").disabled=true;});$("#enroll")?.addEventListener("click",()=>{progress[c.id]=[];const saved=commit();render(true);toast(saved?"Enrolled in "+c.name+".":"Enrolled for this session. Browser storage is unavailable.");});$("#finish")?.addEventListener("click",()=>{if(progress[c.id].includes(i))return;progress[c.id].push(i);globalThis.fieldnote?.record(c,i);const saved=commit();render(true);toast(!saved?"Progress updated for this session. Browser storage is unavailable.":complete(c)?"Course finished. Achievement unlocked!":"Lesson complete. Progress saved.");});}
 globalThis.fieldnote?.decorate(c,i,routeKind);if(focus)$("#main").focus({preventScroll:true});
 }
-function openSearch(){if(routeKind==="catalog")$("#query").focus();else{location.hash="catalog";window.addEventListener("hashchange",()=>$("#query")?.focus(),{once:true});}}
+function openSearch(){if(routeKind==="catalog")$("#query").focus();else if(routeKind==="lesson-search")$("#study-lookup").focus();else{location.hash="catalog";window.addEventListener("hashchange",()=>$("#query")?.focus(),{once:true});}}
 $("#search-open").addEventListener("click",openSearch);document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches("input,select,textarea,[contenteditable]")&&!$("#reset").open){e.preventDefault();openSearch();}});
 $(".skip").addEventListener("click",e=>{e.preventDefault();$("#main").focus();});$("#reset-open").addEventListener("click",()=>{$("#reset").returnValue="";$("#reset").showModal();});$("#reset").addEventListener("close",()=>{if($("#reset").returnValue!=="confirm")return;progress=defaults();bookmarks=new Set();globalThis.fieldnote?.reset();try{localStorage.removeItem(bookmarkKey);}catch{}const saved=commit();render(true);toast(saved?"Sample progress and saved courses reset.":"Sample progress restored for this session.");});
 $("#main").addEventListener("click",event=>{const button=event.target.closest("[data-bookmark]");if(!button)return;const id=button.dataset.bookmark;const c=courses.find(course=>course.id===id);if(!c)return;const saved=toggleBookmark(id), on=bookmarks.has(id);if(routeKind==="learning"){render(false);($("#main").querySelector('[data-bookmark="'+id+'"]')||$("#main")).focus({preventScroll:true});}else{button.setAttribute("aria-pressed",String(on));button.firstElementChild.textContent=on?"★":"☆";}toast((on?"Saved to My learning.":"Removed from saved courses.")+(saved?"":" Changes apply only to this session."));});

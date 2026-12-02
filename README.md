@@ -27,3 +27,11 @@ Each pass added one distinct capability and an observable acceptance check in `q
 | 10 | Download completion record | Completed sample course creates a local, explicitly non-accredited record. |
 
 Use a local server on port 4297 and run `python3 qa/study.py`; for a hosted check, pass `DEMO_URL`. The original browser walkthrough remains in `qa/flow.py`. Both use Chromium. Storage remains browser-local; the demo has no accounts, analytics ingest, or real student records.
+
+## Phone-first polish
+- The floating five-tab learner navigation remains reachable on 320px and 390px screens; its desktop sidebar stays unchanged. Compact phone header/hero sizing puts the resume action above the navigation even at 320×568. All nav items are individually named and at least 44px tall.
+- Search the lesson library from the catalog. Results match individual lesson titles, course names, topics and exercise language and link to the exact lesson. No-hit state and live count are announced.
+- Check off individual lesson exercises without changing quiz completion. The private checkboxes survive reload, and Study Studio displays the total.
+- Download a plain-text course study guide with the curriculum, article text and practice exercises, independent of course enrollment or completion.
+
+`qa/mobile.py` records authentic desktop/phone views and verifies desktop search, exercise persistence, course guide contents, plus touch navigation, resume and lesson search at 320×568 and 390×844. The earlier `qa/flow.py` and `qa/study.py` remain regression coverage. Serve on port 4310 for the mobile suite or set `DEMO_URL`.
