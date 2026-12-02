@@ -9,3 +9,21 @@ Serve the directory locally with `python3 -m http.server 4289` and open `http://
 3. **Accessibility and mobile:** keyboard shortcut and skip link, distinct course-action labels, semantic progress/quiz, actionable focus after updates, and wrapping navigation at phone widths.
 4. **Reliability and load time:** no third-party runtime requests; validate stored state and invalid route indexes; reset all learner state consistently; production CSP and privacy headers.
 5. **Walkthrough:** the QA script exercises the dashboard, filtering, saving, reload, enrollment, invalid and correct quiz answers, achievement, reset, 320px/390px widths and keyboard interaction. It captures dashboard and lesson screenshots directly from the running app.
+
+## Study Studio: ten refinement loops and acceptance
+Each pass added one distinct capability and an observable acceptance check in `qa/study.py`.
+
+| Pass | Feature | Acceptance check |
+| --- | --- | --- |
+| 1 | Course duration filter | A 20-minute limit returns only the qualifying course. |
+| 2 | Private per-lesson notes | An HTML-looking note survives navigation as literal text. |
+| 3 | Pin individual lessons | Pin updates its pressed state and appears with the lesson link in Studio. |
+| 4 | Reading mode | Curriculum disappears, reading layout widens, and preference persists. |
+| 5 | Share deep links | Clipboard contains the exact course and lesson route, with a manual fallback. |
+| 6 | Resume a recently viewed unfinished lesson | Overview resumes the exact enrolled lesson even when it is not the next sequential one. |
+| 7 | Activity and minutes | Completing a 13-minute lesson updates local history and time totals. |
+| 8 | Weekly learning goal | Setting five lessons immediately updates the goal and progress. |
+| 9 | Date-based study planner | Schedule, reload and remove a session; block new duplicate or past entries. |
+| 10 | Download completion record | Completed sample course creates a local, explicitly non-accredited record. |
+
+Use a local server on port 4297 and run `python3 qa/study.py`; for a hosted check, pass `DEMO_URL`. The original browser walkthrough remains in `qa/flow.py`. Both use Chromium. Storage remains browser-local; the demo has no accounts, analytics ingest, or real student records.
