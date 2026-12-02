@@ -42,3 +42,6 @@ The library now has eight fictional practical courses and 23 lessons. The new Fi
 `qa/catalog_content.py` exercises the full expanded list, collection/category filters, course enrollment, saved notes, quiz progress, study guide contents, planner, and lesson search/navigation on 320px and 390px phones. The three earlier walkthroughs still cover the existing learning and mobile flows.
 
 See [the twelve refinement passes and 3D lab evidence](docs/refinement.md).
+
+## Product-led opening and inline 3D
+See [the visual release notes and browser verification](docs/visual-release.md). The working lab is embedded directly in the opening hero; its standalone route remains available.

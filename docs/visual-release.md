@@ -1,0 +1,9 @@
+# Fieldnote visual release: a working cobalt lab
+
+The page now opens with the real accessibility projection, not a picture or a link that must be opened first. The inline model and standalone `#lab` use the same SVG geometry and pointer/keyboard interaction code. Inline controls change the three layer notes and rotate the projection; the full lab keeps drag, angle slider, turning, separation, and reset. No animation starts by itself. With reduced motion, button rotation applies the target directly.
+
+The platform has a light indigo frame, a single cobalt action color, restrained display type and an intentionally darker interactive workbench. The learner-facing model is the focal point. Below it, course progress and study work retain dedicated areas. The phone grid keeps the live model and 44px angle controls in the 320×568 opening viewport rather than pushing all interaction below the footer.
+
+References used for visual direction: [Anthropic frontend design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [Apple HIG accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), and [Carbon 2x Grid](https://carbondesignsystem.com/guidelines/2x-grid/overview/). Applied decisions include a product-led focal point, purpose-based color tokens, clear system sans hierarchy, ample touch targets, distinct focus and pressed states, responsive columns, and reduced-motion behavior. This is not a claim of an accessibility certification.
+
+Run `qa/visual.py` against a local server on port 4333 or pass `DEMO_URL`. It asserts an actual projection with 18 SVG faces in the hero, a static default, first-fold physical layout, feedback and rotation behavior, and standalone lab behavior. Previous refinement, catalog, enrollment and phone regression suites remain unchanged. All learner data stays in the browser.
