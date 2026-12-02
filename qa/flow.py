@@ -18,7 +18,7 @@ with sync_playwright() as p:
     page.keyboard.press("/")
     query = page.get_by_role("searchbox")
     expect(query).to_be_focused()
-    expect(page.locator("#result-count")).to_have_text("4 courses")
+    expect(page.locator("#result-count")).to_have_text("8 courses")
     query.fill("not a course")
     expect(page.get_by_text("No courses match these filters.")).to_be_visible()
     page.get_by_role("button", name="Clear filters").click()

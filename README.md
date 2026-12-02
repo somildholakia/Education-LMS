@@ -35,3 +35,8 @@ Use a local server on port 4297 and run `python3 qa/study.py`; for a hosted chec
 - Download a plain-text course study guide with the curriculum, article text and practice exercises, independent of course enrollment or completion.
 
 `qa/mobile.py` records authentic desktop/phone views and verifies desktop search, exercise persistence, course guide contents, plus touch navigation, resume and lesson search at 320×568 and 390×844. The earlier `qa/flow.py` and `qa/study.py` remain regression coverage. Serve on port 4310 for the mobile suite or set `DEMO_URL`.
+
+## Expanded course library
+The library now has eight fictional practical courses and 23 lessons. The new Fieldnote collection adds four courses (12 original lessons): accessible digital content, customer interviewing, lower-risk launches, and faster web pages. Each lesson includes readable instruction, an individual exercise, a checked comprehension question, and consistent difficulty and duration metadata. Browse the new collection alone or combine it with category, level, and duration.
+
+`qa/catalog_content.py` exercises the full expanded list, collection/category filters, course enrollment, saved notes, quiz progress, study guide contents, planner, and lesson search/navigation on 320px and 390px phones. The three earlier walkthroughs still cover the existing learning and mobile flows.
