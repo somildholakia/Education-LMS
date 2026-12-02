@@ -4,3 +4,7 @@
 @media(max-width:350px){nav a span{display:none}.hero h1{font-size:2.5rem}.hero-text{max-width:85%}.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important}}
 .skip-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.chapter{position:static;height:auto;display:block;align-self:start}.chapter .meta{display:block;margin-top:7px}.content .kicker{margin-bottom:6px}.exercise p{margin:5px 0 0}.section-head .more{padding-bottom:4px}
+/* Dashboard refinements and learner library controls */
+.hero-resume{display:block;color:#d0e3c2;font-size:13px;margin-top:11px;font-weight:650}.card{position:relative}.bookmark{position:absolute;right:9px;top:9px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #637468;border-radius:50%;background:#fff9;color:#244e39;font-size:24px;line-height:1}.bookmark:hover,.bookmark[aria-pressed=true]{background:#fff5e4}.bookmark[aria-pressed=true]{color:#695124}.card:hover{box-shadow:0 7px 20px #2a4b3514}.section-head h2{max-width:27ch}
+@media(max-width:730px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;overflow:visible}nav a{min-height:42px;white-space:normal}.toolbar button{min-height:42px}.hero{min-height:302px}}
+@media(min-width:1001px){.hero{padding-block:30px;min-height:310px}.hero h1{font-size:clamp(3.3rem,5vw,4.55rem);margin:10px 0}.hero .button{margin-top:17px}.hero-resume{margin-top:9px}.section{margin-top:22px}.art{height:108px}}
