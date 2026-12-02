@@ -45,3 +45,5 @@ See [the twelve refinement passes and 3D lab evidence](docs/refinement.md).
 
 ## Product-led opening and inline 3D
 See [the visual release notes and browser verification](docs/visual-release.md). The working lab is embedded directly in the opening hero; its standalone route remains available.
+
+The opening workspace uses a violet palette to distinguish it from the cobalt Night/Shift demo. The inline lab is interactive on the homepage, and the full lab remains reachable at `/#lab`.
